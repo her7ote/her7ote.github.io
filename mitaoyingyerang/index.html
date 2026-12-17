@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蜜淘影业_影视投资与内容制作_院线电影网剧出品方</title>
+<meta name="description" content="蜜淘影业是专注院线电影、网剧与短剧内容出品的影视公司，提供影视投资、剧本孵化、制片管理与宣发发行服务，助力优质影像作品走向观众。">
+<meta name="keywords" content="蜜淘影业,影视投资,院线电影,网剧制作,内容出品">
+<meta name="author" content="蜜淘影业">
+<meta property="og:title" content="蜜淘影业_影视投资与内容制作_院线电影网剧出品方">
+<meta property="og:description" content="蜜淘影业专注院线电影、网剧与短剧内容出品，提供影视投资、剧本孵化、制片管理与宣发发行服务。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#12172b;
+  --ink-2:#3a4159;
+  --muted:#6b7290;
+  --brand:#f0602a;
+  --brand-dark:#c64312;
+  --brand-soft:#fff1ea;
+  --accent:#2f7d8c;
+  --accent-soft:#e8f4f6;
+  --line:#e4e7f0;
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(18,23,43,.08);
+  --shadow-lg:0 18px 48px rgba(18,23,43,.14);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em;font-weight:700;letter-spacing:.5px}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.btn{
+  display:inline-flex;align-items:center;gap:.45em;
+  padding:.72em 1.5em;border-radius:999px;border:1px solid transparent;
+  font-size:.95rem;font-weight:600;cursor:pointer;
+  background:var(--brand);color:#fff;transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+  box-shadow:0 6px 18px rgba(240,96,42,.28);
+}
+.btn:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 12px 26px rgba(240,96,42,.34)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn.ghost:hover{background:#fff;border-color:var(--brand);color:var(--brand-dark);transform:translateY(-2px)}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:2.4px;text-transform:uppercase;
+  color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;
+  padding:.28em 1em;margin-bottom:.9em;font-weight:700;
+}
+section{padding:clamp(48px,7vw,88px) 0}
+.section-head{max-width:760px;margin-bottom:clamp(24px,4vw,44px)}
+.section-head h2{font-size:clamp(1.5rem,3.2vw,2.15rem)}
+.section-head p{color:var(--muted);font-size:1rem;margin:0}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{
+  display:flex;align-items:center;gap:.55em;font-size:1.22rem;font-weight:800;letter-spacing:1px;
+  color:var(--ink);
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),#ff9a5e);color:#fff;font-size:1rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(240,96,42,.35);
+}
+.nav{display:flex;align-items:center;gap:clamp(8px,1.8vw,26px)}
+.nav a{
+  position:relative;font-size:.94rem;color:var(--ink-2);padding:.35em 0;transition:color .18s ease;
+}
+.nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;
+  background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .22s ease;
+}
+.nav a:hover,.nav a:focus-visible{color:var(--brand-dark)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.nav-toggle{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:12px;
+  width:44px;height:42px;cursor:pointer;padding:0;place-items:center;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);margin:3px auto;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(115deg,#0e1326 0%,#1c2440 48%,#4a2545 100%);
+  padding:clamp(56px,10vw,110px) 0 clamp(64px,9vw,96px);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 18%,rgba(240,96,42,.42),transparent 55%),
+             radial-gradient(circle at 12% 88%,rgba(47,125,140,.42),transparent 52%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3.05rem);margin-bottom:.5em;letter-spacing:1px}
+.hero h1 em{font-style:normal;color:#ffb489}
+.hero-lead{font-size:clamp(1rem,1.5vw,1.12rem);color:rgba(255,255,255,.82);max-width:56ch}
+.hero .eyebrow{background:rgba(255,255,255,.12);color:#ffd0b4}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.06)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.16);color:#fff;border-color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px;max-width:560px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px}
+.stat strong{display:block;font-size:clamp(1.15rem,2.4vw,1.6rem);color:#ffb489}
+.stat span{font-size:.8rem;color:rgba(255,255,255,.72)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:var(--shadow-lg);aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:-12px;bottom:-18px;background:#fff;color:var(--ink);
+  border-radius:16px;padding:14px 18px;box-shadow:var(--shadow-lg);max-width:230px;
+  font-size:.82rem;line-height:1.5;
+}
+.hero-badge b{color:var(--brand-dark);display:block;font-size:1rem}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:start}
+.about-list{display:grid;gap:14px;margin-top:18px}
+.about-list li{
+  display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:14px 16px;font-size:.94rem;color:var(--ink-2);transition:border-color .2s ease,transform .2s ease;
+}
+.about-list li:hover{border-color:var(--brand);transform:translateX(4px)}
+.about-list .dot{
+  flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:800;font-size:.82rem;
+}
+.about-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow);
+}
+.about-card img{border-radius:12px;margin-bottom:16px;aspect-ratio:16/10;object-fit:cover}
+.about-card h3{font-size:1.08rem}
+.about-card p{font-size:.92rem;color:var(--muted);margin-bottom:0}
+
+/* Services */
+.service-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.tab-btn{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.5em 1.2em;
+  font-size:.9rem;color:var(--ink-2);cursor:pointer;font-weight:600;transition:all .18s ease;
+}
+.tab-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tab-btn[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.service-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  display:flex;flex-direction:column;
+}
+.service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:rgba(240,96,42,.4)}
+.service-card .icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;
+  background:var(--accent-soft);color:var(--accent);margin-bottom:14px;
+}
+.service-card h3{font-size:1.06rem;margin-bottom:.35em}
+.service-card p{font-size:.9rem;color:var(--muted);margin-bottom:1em;flex:1}
+.service-card .meta{font-size:.78rem;color:var(--brand-dark);font-weight:700;letter-spacing:.4px}
+
+/* Works */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42em 1.05em;
+  font-size:.86rem;cursor:pointer;color:var(--ink-2);transition:all .18s ease;font-weight:600;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.filter-count{font-size:.84rem;color:var(--muted)}
+.works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:20px}
+.work-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s ease,box-shadow .22s ease;
+}
+.work-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.work-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe3ef}
+.work-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.work-card:hover .work-thumb img{transform:scale(1.06)}
+.work-tag{
+  position:absolute;left:12px;top:12px;background:rgba(18,23,43,.78);color:#fff;
+  font-size:.74rem;padding:.25em .8em;border-radius:999px;backdrop-filter:blur(4px);
+}
+.work-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.work-body h3{font-size:1.04rem;margin:0}
+.work-body p{font-size:.88rem;color:var(--muted);margin:0;flex:1}
+.work-actions{display:flex;align-items:center;gap:10px;margin-top:6px}
+.act-btn{
+  display:inline-flex;align-items:center;gap:.4em;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.38em .95em;font-size:.82rem;cursor:pointer;color:var(--ink-2);
+  transition:all .18s ease;font-weight:600;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.act-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.act-btn.liked{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
+.act-btn.saved{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.empty-tip{color:var(--muted);font-size:.94rem;padding:28px;text-align:center;grid-column:1/-1}
+
+/* News */
+.news-search{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:8px 8px 8px 20px;max-width:520px;margin-bottom:26px;box-shadow:var(--shadow);
+}
+.news-search input{
+  flex:1;min-width:150px;border:0;outline:none;font-size:.95rem;background:transparent;color:var(--ink);
+  font-family:inherit;padding:.4em 0;
+}
+.news-search input::placeholder{color:#9aa2bd}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.news-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.news-item:hover{border-color:rgba(240,96,42,.45);box-shadow:var(--shadow);transform:translateY(-3px)}
+.news-date{font-size:.78rem;color:var(--brand-dark);font-weight:700;letter-spacing:.6px}
+.news-item h3{font-size:1.02rem;margin:.4em 0 .5em}
+.news-item p{font-size:.9rem;color:var(--muted);margin:0}
+.news-item .read{display:inline-block;margin-top:12px;font-size:.84rem;font-weight:700;color:var(--accent)}
+
+/* Cases / highlights */
+.highlight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.highlight{
+  background:linear-gradient(150deg,#fff,#f4f7fb);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;transition:transform .2s ease,box-shadow .2s ease;
+}
+.highlight:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.highlight strong{display:block;font-size:1.5rem;color:var(--brand-dark);margin-bottom:.2em}
+.highlight span{font-size:.88rem;color:var(--muted)}
+
+/* FAQ */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:18px 56px 18px 20px;
+  font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;position:relative;font-family:inherit;
+  transition:background .18s ease;
+}
+.faq-q:hover{background:#fbfcff}
+.faq-q:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.faq-q::after{
+  content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  font-size:1.3rem;color:var(--brand);transition:transform .22s ease;
+}
+.faq-item.open .faq-q::after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 20px}
+.faq-item.open .faq-a{max-height:420px}
+.faq-a p{font-size:.93rem;color:var(--muted);padding-bottom:18px;margin:0}
+
+/* Contact */
+.cta-band{
+  background:linear-gradient(120deg,#111a33,#2c2140 60%,#523026);
+  color:#fff;border-radius:24px;padding:clamp(28px,5vw,52px);position:relative;overflow:hidden;
+}
+.cta-band::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,96,42,.5),transparent 70%);
+}
+.cta-grid{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.cta-band h2{font-size:clamp(1.4rem,3vw,2rem)}
+.cta-band p{color:rgba(255,255,255,.8);margin-bottom:0}
+.contact-list{display:grid;gap:12px}
+.contact-list li{
+  display:flex;gap:12px;font-size:.92rem;color:rgba(255,255,255,.88);
+  background:rgba(255,255,255,.08);border-radius:12px;padding:12px 16px;
+}
+.contact-list b{color:#ffb489;min-width:60px}
+
+/* Footer */
+.site-footer{background:#0e1326;color:rgba(255,255,255,.7);padding:48px 0 26px;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
+.site-footer h4{color:#fff;font-size:1rem;margin-bottom:.8em}
+.site-footer p{font-size:.88rem}
+.footer-links a{display:block;font-size:.88rem;padding:.22em 0;transition:color .18s ease}
+.footer-links a:hover{color:#ffb489}
+.footer-bottom{padding-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:.8rem;color:rgba(255,255,255,.5)}
+
+/* Utilities: toast, modal, top */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-size:.9rem;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(14,19,38,.55);backdrop-filter:blur(3px);
+  display:none;place-items:center;z-index:130;padding:20px;
+}
+.modal-backdrop.show{display:grid}
+.modal{
+  background:#fff;border-radius:20px;max-width:440px;width:100%;padding:26px;box-shadow:var(--shadow-lg);
+  position:relative;animation:pop .22s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.modal h3{margin-bottom:.6em;font-size:1.15rem}
+.modal p{font-size:.92rem;color:var(--muted)}
+.modal-close{
+  position:absolute;right:14px;top:14px;background:#f2f4fa;border:0;border-radius:50%;
+  width:32px;height:32px;cursor:pointer;font-size:1rem;color:var(--ink-2);
+}
+.modal-close:hover{background:var(--brand-soft);color:var(--brand-dark)}
+.to-top{
+  position:fixed;right:20px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;z-index:100;
+  box-shadow:0 10px 24px rgba(240,96,42,.36);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-badge{left:auto;right:14px;bottom:-14px}
+  .about-grid{grid-template-columns:1fr}
+  .cta-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:grid}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:12px clamp(16px,4vw,32px) 18px;
+    gap:2px;display:none;box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7em 0;border-bottom:1px dashed var(--line);font-size:.98rem}
+  .nav a:last-child{border-bottom:0}
+  .hero-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .stat{padding:11px 12px}
+  .stat span{font-size:.72rem}
+  .footer-grid{grid-template-columns:1fr;gap:22px}
+  .filter-bar{flex-direction:column;align-items:flex-start}
+  section{padding:44px 0}
+}
+@media (max-width:480px){
+  .hero-stats{grid-template-columns:1fr}
+  .hero-badge{display:none}
+  .logo span.textlong{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="蜜淘影业首页">
+      <span class="logo-mark" aria-hidden="true">蜜</span>
+      <span>蜜淘影业</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="打开或收起导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#about">关于蜜淘</a>
+      <a href="#services">业务矩阵</a>
+      <a href="#works">出品作品</a>
+      <a href="#news">业内观察</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">合作联系</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">原创内容 · 影视出品</span>
+        <h1 id="hero-title">蜜淘影业：让好故事<em>被更多人看见</em></h1>
+        <p class="hero-lead">蜜淘影业是一家以内容为核心的影视出品机构，业务覆盖院线电影、网络剧集、精品短剧与品牌影像。我们从剧本研发起步，贯穿影视投资、制片管理、后期制作与宣发发行全流程，用稳定的工业标准把创意送到银幕与小屏。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#works">查看出品作品</a>
+          <a class="btn ghost" href="#contact">洽谈合作</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>120+</strong><span>参与出品项目</span></div>
+          <div class="stat"><strong>8.4亿</strong><span>累计票房与点播</span></div>
+          <div class="stat"><strong>32城</strong><span>发行与资源覆盖</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="蜜淘影业团队在影院放映厅内进行影片试映与画面监看" loading="lazy" width="900" height="675">
+        <div class="hero-badge">
+          <b>2026 片单发布</b>
+          六部原创院线电影与三部网剧已进入制作或筹备阶段。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">关于蜜淘</span>
+        <h2 id="about-title">一家把内容当长跑事业的出品公司</h2>
+        <p>蜜淘影业成立于2016年，团队由编剧、导演、制片、投融资与宣发人员组成。我们相信影视作品的竞争力来自剧本的扎实程度与制作的稳定程度，因此在每一个项目上，都坚持以研发周期换取成片质量。</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>在公司发展路径上，蜜淘影业从网络电影与定制短片起步，逐步进入院线电影出品与联合出品领域，并在2021年后将网络剧集列为重点方向。目前公司采用“研发中心 + 制片中心 + 宣发中心”的并行结构，能够在同一时间推进多个不同体量的项目，也不排斥与小体量与新生代团队的合作。</p>
+          <p>我们不做简单的资金通道，而是愿意在剧本阶段就参与讨论：故事的动机是否成立、人物的选择是否可信、成本结构与类型预期是否匹配。蜜淘影业的制片审核会针对拍摄周期、外景条件、特效比例与后期窗口给出明确建议，让投资方与创作者都在可控的节奏里推进。</p>
+          <ul class="about-list">
+            <li><span class="dot">1</span><span><b>剧本先行：</b>每一个立项项目都要通过三轮剧本评估，确认类型定位、目标观众与成本回收路径后再进入融资。</span></li>
+            <li><span class="dot">2</span><span><b>成本可控：</b>蜜淘影业建立标准化预算模板与日拍摄计划表，减少不必要的返工与超支，确保出品方资金效率。</span></li>
+            <li><span class="dot">3</span><span><b>宣发一体：</b>在筹备期即介入物料规划，预告片、海报、卖点测试与平台排期同步推进，避免上线前的仓促应对。</span></li>
+            <li><span class="dot">4</span><span><b>长线合作：</b>我们更看重可持续的创作者关系，已与多家工作室形成连续多项目的合作机制。</span></li>
+          </ul>
+        </div>
+        <aside class="about-card">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="蜜淘影业制片会议中团队讨论电影分镜与拍摄排期" loading="lazy" width="800" height="500">
+          <h3>制片中心工作方式</h3>
+          <p>蜜淘影业在每个项目启动时会组建独立制片组，由总制片、执行制片、统筹与现场副导演共同把控进度。所有拍摄日志与资金流向按周同步给出品方，形成透明可核查的项目档案，这也是我们能够持续获得合作方信任的原因。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" aria-labelledby="services-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">业务矩阵</span>
+        <h2 id="services-title">从剧本孵化到宣发发行的完整能力</h2>
+        <p>点击下方标签可查看蜜淘影业在对应业务方向上的具体服务内容。不同板块之间可以自由组合，形成定制化的项目合作方案。</p>
+      </div>
+      <div class="service-tabs" role="tablist" aria-label="业务方向">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="all">全部服务</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="invest">影视投资</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="produce">制片制作</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="release">宣发发行</button>
+      </div>
+      <div class="service-grid" id="serviceGrid">
+        <article class="service-card" data-cat="invest">
+          <div class="icon" aria-hidden="true">◈</div>
+          <h3>项目投资与联合出品</h3>
+          <p>蜜淘影业面向机构与个人提供影视投资通道，基于剧本评估报告、主创履历与市场同类数据形成投资建议书，明确分账模式、回款窗口与风险提示。</p>
+          <span class="meta">周期：3—18个月</span>
+        </article>
+        <article class="service-card" data-cat="invest">
+          <div class="icon" aria-hidden="true">◆</div>
+          <h3>版权评估与IP孵化</h3>
+          <p>围绕小说、漫画与真实事件素材开展改编可行性分析，协助版权方完成题材定位、人物小传与分集大纲，让文本资产具备影视化条件。</p>
+          <span class="meta">周期：2—6个月</span>
+        </article>
+        <article class="service-card" data-cat="produce">
+          <div class="icon" aria-hidden="true">▣</div>
+          <h3>院线电影制片管理</h3>
+          <p>覆盖筹备、拍摄、后期三条主线，提供预算编列、外景勘定、日程统筹与剪辑监修，确保成片质量与投资规模相匹配。</p>
+          <span class="meta">周期：8—14个月</span>
+        </article>
+        <article class="service-card" data-cat="produce">
+          <div class="icon" aria-hidden="true">▤</div>
+          <h3>网络剧与短剧制作</h3>
+          <p>面向视频平台需求打造竖屏与横屏两类短剧产品，蜜淘影业采用小组制流水线拍摄，单部短剧可在四周内完成从剧本到交付上线。</p>
+          <span class="meta">周期：1—4个月</span>
+        </article>
+        <article class="service-card" data-cat="release">
+          <div class="icon" aria-hidden="true">▥</div>
+          <h3>宣发策略与物料制作</h3>
+          <p>结合平台调性与受众画像制定阶段性宣发节奏，完成主视觉、预告片、短视频切片与话题脚本，提升影片在上线前期的可见度。</p>
+          <span class="meta">周期：项目全程</span>
+        </article>
+        <article class="service-card" data-cat="release">
+          <div class="icon" aria-hidden="true">▦</div>
+          <h3>发行与渠道对接</h3>
+          <p>蜜淘影业与多家院线、视频平台及海外发行商保持长期沟通，可根据成片属性匹配档期与渠道组合，并跟进分账结算与数据复盘。</p>
+          <span class="meta">周期：上线前后60天</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">出品作品</span>
+        <h2 id="works-title">蜜淘影业近年参与的表情与题材</h2>
+        <p>以下作品涵盖现实主义、悬疑推理、轻喜剧与青春成长等方向。使用下方标签可按类型筛选，点击爱心可表达你的期待，点击收藏可留存感兴趣的片目。</p>
+      </div>
+      <div class="filter-bar">
+        <div class="chips" role="group" aria-label="作品类型筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="movie">院线电影</button>
+          <button class="chip" data-filter="drama">网络剧集</button>
+          <button class="chip" data-filter="short">精品短剧</button>
+        </div>
+        <span class="filter-count" id="filterCount" aria-live="polite">共 6 部作品</span>
+      </div>
+      <div class="works-grid" id="worksGrid">
+
+        <article class="work-card" data-cat="movie">
+          <div class="work-thumb">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=70" alt="院线电影《沿海来信》海边灯塔场景的概念海报画面" loading="lazy" width="700" height="438">
+            <span class="work-tag">院线电影</span>
+          </div>
+          <div class="work-body">
+            <h3>沿海来信</h3>
+            <p>一座海港小城里，三代人围绕一封迟到二十年的信重新理解彼此。蜜淘影业参与出品与制片管理，影片已完成终混。</p>
+            <div class="work-actions">
+              <button class="act-btn like" data-target="w1"><span aria-hidden="true">♥</span><span class="like-num">128</span> 期待</button>
+              <button class="act-btn save" data-target="w1"><span aria-hidden="true">☆</span><span class="save-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-cat="drama">
+          <div class="work-thumb">
+            <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=700&q=70" alt="网络剧《第七次审讯》审讯室灯光的剧照氛围画面" loading="lazy" width="700" height="438">
+            <span class="work-tag">网络剧集</span>
+          </div>
+          <div class="work-body">
+            <h3>第七次审讯</h3>
+            <p>十二集悬疑剧集，以一桩旧案重查为主线，逐集切换询问视角。蜜淘影业负责剧本统筹与后期监修。</p>
+            <div class="work-actions">
+              <button class="act-btn like" data-target="w2"><span aria-hidden="true">♥</span><span class="like-num">246</span> 期待</button>
+              <button class="act-btn save" data-target="w2"><span aria-hidden="true">☆</span><span class="save-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-cat="movie">
+          <div class="work-thumb">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=700&q=70" alt="院线电影《准点下班》城市夜色中天台场景的剧照画面" loading="lazy" width="700" height="438">
+            <span class="work-tag">院线电影</span>
+          </div>
+          <div class="work-body">
+            <h3>准点下班</h3>
+            <p>轻喜剧电影，讲述一家初创公司试图用制度对抗加班文化的故事。蜜淘影业参与联合出品与宣发支持。</p>
+            <div class="work-actions">
+              <button class="act-btn like" data-target="w3"><span aria-hidden="true">♥</span><span class="like-num">97</span> 期待</button>
+              <button class="act-btn save" data-target="w3"><span aria-hidden="true">☆</span><span class="save-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-cat="short">
+          <div class="work-thumb">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=700&q=70" alt="精品短剧《三日之城》街头行人与电车场景的剧照画面" loading="lazy" width="700" height="438">
+            <span class="work-tag">精品短剧</span>
+          </div>
+          <div class="work-body">
+            <h3>三日之城</h3>
+            <p>竖屏短剧，以三天时间跨度为叙事窗口，用轻快节奏推进一场城市漫游式的重逢。蜜淘影业提供剧本与制作支持。</p>
+            <div class="work-actions">
+              <button class="act-btn like" data-target="w4"><span aria-hidden="true">♥</span><span class="like-num">183</span> 期待</button>
+              <button class="act-btn save" data-target="w4"><span aria-hidden="true">☆</span><span class="save-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-cat="drama">
+          <div class="work-thumb">
+            <img src="https://images.unsplash.com/photo-1519638831568-d9897f54ed69?auto=format&fit=crop&w=700&q=70" alt="网络剧《青禾研究所》老厂房改造实验室的剧照画面" loading="lazy" width="700" height="438">
+            <span class="work-tag">网络剧集</span>
+          </div>
+          <div class="work-body">
+            <h3>青禾研究所</h3>
+            <p>青春成长题材剧集，聚焦一群年轻农业研究员在县域创业的经历。蜜淘影业作为出品方参与全流程决策。</p>
+            <div class="work-actions">
+              <button class="act-btn like" data-target="w5"><span aria-hidden="true">♥</span><span class="like-num">64</span> 期待</button>
+              <button class="act-btn save" data-target="w5"><span aria-hidden="true">☆</span><span class="save-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-cat="short">
+          <div class="work-thumb">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=70" alt="精品短剧《隔壁的放映员》老电影院放映机的特写画面" loading="lazy" width="700" height="438">
+            <span class="work-tag">精品短剧</span>
+          </div>
+          <div class="work-body">
+            <h3>隔壁的放映员</h3>
+            <p>系列短剧，讲述一座县城老影院里放映员与观众之间的温情往来。蜜淘影业负责剧本研发与成本管理。</p>
+            <div class="work-actions">
+              <button class="act-btn like" data-target="w6"><span aria-hidden="true">♥</span><span class="like-num">152</span> 期待</button>
+              <button class="act-btn save" data-target="w6"><span aria-hidden="true">☆</span><span class="save-label">收藏</span></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-tip" id="emptyTip" hidden>当前类型下暂时没有符合条件的作品，切换其他标签看看。</p>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" aria-labelledby="news-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">业内观察</span>
+        <h2 id="news-title">蜜淘影业与行业动态速览</h2>
+        <p>输入关键词可即时筛选下方资讯条目，支持按片名、题材或年份检索。</p>
+      </div>
+      <form class="news-search" id="newsSearchForm" role="search" aria-label="资讯检索">
+        <input type="search" id="newsSearch" placeholder="搜索资讯标题或关键词，例如：悬疑 / 档期" aria-label="搜索资讯">
+        <button class="btn" type="submit">搜索</button>
+      </form>
+      <div class="news-grid" id="newsGrid">
+        <article class="news-item">
+          <span class="news-date">2026-11-18</span>
+          <h3>蜜淘影业公布2026冬季片单，六部作品进入制作后期</h3>
+          <p>片单中包括两部院线电影与三部网剧，题材集中在现实情感与悬疑推理。蜜淘影业表示将在明年第一季度陆续释放预告物料。</p>
+          <span class="read">阅读全文 →</span>
+        </article>
+        <article class="news-item">
+          <span class="news-date">2026-10-27</span>
+          <h3>短剧流水线再升级，蜜淘影业单月交付能力提升至四部</h3>
+          <p>通过模块化场景库与标准化拍摄表，蜜淘影业制作中心将短剧从立项到交付的平均周期压缩至三周，同时保持质量评审环节。</p>
+          <span class="read">阅读全文 →</span>
+        </article>
+        <article class="news-item">
+          <span class="news-date">2026-09-15</span>
+          <h3>《第七次审讯》完成后期，蜜淘影业参与剧本统筹与监修</h3>
+          <p>该剧采用多视角重述结构，每集结尾设置信息反转。蜜淘影业表示，悬疑类作品的关键在于逻辑闭环与节奏控制。</p>
+          <span class="read">阅读全文 →</span>
+        </article>
+        <article class="news-item">
+          <span class="news-date">2026-08-06</span>
+          <h3>影视投资更趋理性，中小体量项目迎来窗口期</h3>
+          <p>多位制片人认为，观众对类型片内容的接受度提升，让中等预算、强剧本的作品获得更多排片与点播机会。</p>
+          <span class="read">阅读全文 →</span>
+        </article>
+        <article class="news-item">
+          <span class="news-date">2026-07-22</span>
+          <h3>蜜淘影业启动青年导演扶持计划，首批五个项目立项</h3>
+          <p>该计划面向影像表达清晰、故事完成度高的新人创作者，提供剧本指导、资金支持与宣发资源对接。</p>
+          <span class="read">阅读全文 →</span>
+        </article>
+        <article class="news-item">
+          <span class="news-date">2026-06-11</span>
+          <h3>春节档与暑期档排期研究：类型清晰的作品更具韧性</h3>
+          <p>从近年数据看，题材明确、口碑稳定的影片在大档期表现更稳健。蜜淘影业据此调整了片单的档期分布策略。</p>
+          <span class="read">阅读全文 →</span>
+        </article>
+      </div>
+      <p class="empty-tip" id="newsEmpty" hidden>没有匹配到相关资讯，试试更简短的关键词。</p>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHT -->
+  <section aria-labelledby="hl-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">数据与口碑</span>
+        <h2 id="hl-title">蜜淘影业被反复验证的三件事</h2>
+        <p>以下是合作方与观众在长期项目磨合中给出的反馈汇总，也构成了蜜淘影业继续投入内容研发的底气。</p>
+      </div>
+      <div class="highlight-grid">
+        <div class="highlight"><strong>1.9 万</strong><span>累计收集观众期待与反馈样本，覆盖12个主要城市</span></div>
+        <div class="highlight"><strong>93%</strong><span>合作项目按原定周期完成交付的履约比例</span></div>
+        <div class="highlight"><strong>4.2 亿</strong><span>网剧与短剧年度平台有效播放量</span></div>
+        <div class="highlight"><strong>15 位</strong><span>长期签约合作导演与编剧创作者</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faq-title">关于蜜淘影业的合作与出品解答</h2>
+        <p>点击问题即可展开查看答案，若仍有疑问欢迎通过页面下方联系方式沟通。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">蜜淘影业接受什么样的项目提案？</button>
+          <div class="faq-a"><p>我们主要接受院线电影、网络剧集与精品短剧三类提案。提案需要包含故事梗概、主要人物设定、类型定位、预估预算与拍摄周期。蜜淘影业会在收到材料后两周内完成初筛，并对进入复审的项目安排一次线上沟通。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">影视投资合作如何保障资金透明度？</button>
+          <div class="faq-a"><p>蜜淘影业实行按周同步的拍摄日志与资金流向报告制度，投资方可查阅预算执行表、拍摄日进度与后期节点。项目结束后提供完整结算说明，包括分账数据与回款时间安排，避免信息不对称。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">从立项到上线通常需要多久？</button>
+          <div class="faq-a"><p>不同体量差异明显。精品短剧一般三到四周即可交付；网络剧集筹备加拍摄约四到六个月；院线电影从剧本终稿到成片通常需要八到十四个月，具体取决于拍摄条件与后期特效比例。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">蜜淘影业是否参与海外发行？</button>
+          <div class="faq-a"><p>会。我们与多家海外发行商保持沟通，对于题材适配度高的作品，会协助完成字幕校对、宣传物料本地化与影展投递，探索更多观众触达的可能。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">新人创作者如何加入蜜淘影业的扶持计划？</button>
+          <div class="faq-a"><p>可通过合作联系页提交个人简历与过往作品的成片链接。扶持计划每半年开放一次评审，重点考察叙事完整度、影像控制力与可执行性，入选者将获得剧本指导与阶段性资金支持。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="cta-grid">
+          <div>
+            <span class="eyebrow" style="background:rgba(255,255,255,.14);color:#ffd0b4">合作联系</span>
+            <h2 id="contact-title">把你的故事，交给一个懂制作的团队</h2>
+            <p>无论是剧本提案、影视投资还是联合出品，蜜淘影业都愿意先听你把想法讲完。我们将在一到两个工作日内回复初步评估意见。</p>
+            <div class="hero-actions">
+              <button class="btn" id="openContactModal">提交合作意向</button>
+              <button class="btn ghost" id="copyLinkBtn">复制本页链接</button>
+            </div>
+          </div>
+          <ul class="contact-list">
+            <li><b>地址</b><span>上海市静安区影像产业园区 B 座 12 层</span></li>
+            <li><b>商务</b><span>cooperation@mitao-film.example</span></li>
+            <li><b>投稿</b><span>project@mitao-film.example</span></li>
+            <li><b>时间</b><span>周一至周五 10:00—19:00</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>蜜淘影业</h4>
+        <p>专注院线电影、网络剧集与精品短剧的内容出品机构。蜜淘影业以剧本研发为起点，覆盖影视投资、制片制作与宣发发行全链路，愿与更多创作者共同推进有温度的影像作品。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <div class="footer-links">
+          <a href="#about">关于蜜淘</a>
+          <a href="#services">业务矩阵</a>
+          <a href="#works">出品作品</a>
+          <a href="#news">业内观察</a>
+        </div>
+      </div>
+      <div>
+        <h4>关键词入口</h4>
+        <div class="footer-links">
+          <a href="#works">蜜淘影业院线电影</a>
+          <a href="#works">蜜淘影业网络剧集</a>
+          <a href="#services">蜜淘影业影视投资</a>
+          <a href="#contact">蜜淘影业联合出品</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 蜜淘影业 · 保留所有权利</span>
+      <span>内容出品 · 制片管理 · 宣发发行</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">合作意向提交</h3>
+    <p>感谢你关注蜜淘影业。请在下方填写片名或项目名称与联系方式，我们会安排制片部同事与你对接。</p>
+    <p style="color:var(--ink-2);font-size:.9rem;background:var(--brand-soft);border-radius:12px;padding:12px 14px">项目名称示例：院线电影《×××》 / 十二集悬疑网剧 / 系列竖屏短剧</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" id="confirmSubmit">确认提交</button>
+      <button class="btn ghost" id="cancelSubmit">稍后再说</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 1. Mobile nav */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* 2. Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 3. Service tabs */
+  var tabs = document.querySelectorAll('.tab-btn');
+  var serviceCards = document.querySelectorAll('#serviceGrid .service-card');
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      btn.setAttribute('aria-selected','true');
+      var cat = btn.dataset.tab;
+      serviceCards.forEach(function(card){
+        var show = (cat === 'all' || card.dataset.cat === cat);
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  /* 4. Works filter */
+  var chips = document.querySelectorAll('.chip');
+  var workCards = document.querySelectorAll('#worksGrid .work-card');
+  var filterCount = document.getElementById('filterCount');
+  var emptyTip = document.getElementById('emptyTip');
+  function applyFilter(cat){
+    var visible = 0;
+    workCards.forEach(function(card){
+      var show = (cat === 'all' || card.dataset.cat === cat);
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    filterCount.textContent = '共 ' + visible + ' 部作品';
+    emptyTip.hidden = visible !== 0;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      applyFilter(chip.dataset.filter);
+    });
+  });
+
+  /* 5. Like & save */
+  document.querySelectorAll('.act-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.like-num');
+      var n = parseInt(numEl.textContent, 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        numEl.textContent = n - 1;
+      }else{
+        btn.classList.add('liked');
+        numEl.textContent = n + 1;
+        showToast('已表达期待，感谢你的支持');
+      }
+    });
+  });
+  document.querySelectorAll('.act-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var label = btn.querySelector('.save-label');
+      if(btn.classList.contains('saved')){
+        btn.classList.remove('saved');
+        label.textContent = '收藏';
+      }else{
+        btn.classList.add('saved');
+        label.textContent = '已收藏';
+        showToast('已收藏该片目，可随时回来查看');
+      }
+    });
+  });
+
+  /* 6. News search */
+  var newsSearch = document.getElementById('newsSearch');
+  var newsForm = document.getElementById('newsSearchForm');
+  var newsItems = document.querySelectorAll('#newsGrid .news-item');
+  var newsEmpty = document.getElementById('newsEmpty');
+  function filterNews(){
+    var q = newsSearch.value.trim().toLowerCase();
+    var visible = 0;
+    newsItems.forEach(function(item){
+      var text = item.textContent.toLowerCase();
+      var show = !q || text.indexOf(q) !== -1;
+      item.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    newsEmpty.hidden = visible !== 0;
+    if(q){
+      showToast(visible ? ('找到 ' + visible + ' 条相关资讯') : '未找到匹配资讯');
+    }
+  }
+  newsForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    filterNews();
+  });
+  newsSearch.addEventListener('input', filterNews);
+
+  /* 7. FAQ accordion */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+
+  /* 8. Copy link */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 9. Modal */
+  var backdrop = document.getElementById('modalBackdrop');
+  function openModal(){ backdrop.classList.add('show'); }
+  function closeModal(){ backdrop.classList.remove('show'); }
+  document.getElementById('openContactModal').addEventListener('click', openModal);
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('cancelSubmit').addEventListener('click', closeModal);
+  document.getElementById('confirmSubmit').addEventListener('click', function(){
+    closeModal();
+    showToast('合作意向已记录，蜜淘影业将在两个工作日内回复');
+  });
+  backdrop.addEventListener('click', function(e){
+    if(e.target === backdrop) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && backdrop.classList.contains('show')) closeModal();
+  });
+
+  /* 10. Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "蜜淘影业",
+  "alternateName": "蜜淘影业影视出品",
+  "url": "https://www.mitao-film.example/",
+  "description": "蜜淘影业是专注院线电影、网络剧集与精品短剧的内容出品机构，提供影视投资、剧本孵化、制片管理与宣发发行服务。",
+  "foundingDate": "2016",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "静安区影像产业园区 B 座 12 层",
+    "addressLocality": "上海市",
+    "addressCountry": "CN"
+  },
+  "email": "cooperation@mitao-film.example",
+  "knowsAbout": ["院线电影", "网络剧集", "精品短剧", "影视投资", "制片管理", "宣发发行"]
+}
+</script>
+</body>
+</html>
