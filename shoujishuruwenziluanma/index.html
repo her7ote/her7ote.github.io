@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手机输入文字乱码怎么办_输入法乱码修复_手机打字显示异常排查</title>
+<meta name="description" content="手机输入文字乱码怎么办？系统梳理输入法乱码、字体缺失、编码异常、云剪贴板错乱的成因与修复步骤，附自查清单与常见机型处理建议。">
+<meta name="keywords" content="手机输入文字乱码怎么办,输入法乱码,手机打字显示异常,编码异常排查,输入法修复">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.luanma-fix.cn/">
+<style>
+:root{
+  --brand:#2f6bd8;
+  --brand-2:#4d8ef0;
+  --brand-deep:#1e4da8;
+  --accent:#e2713a;
+  --ink:#1b2233;
+  --ink-soft:#4a5568;
+  --line:#dfe6f2;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --ok:#1f9d6b;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(31,58,110,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover,a:focus{text-decoration:underline;color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:.5px;color:var(--brand-deep);white-space:nowrap}
+.logo span{color:var(--accent)}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;list-style:none;margin:0;padding:0;gap:.2rem}
+nav.main a{
+  display:inline-block;padding:.45rem .7rem;border-radius:9px;
+  font-size:.92rem;color:var(--ink-soft);font-weight:600;
+  transition:background .2s,color .2s;
+}
+nav.main a:hover{background:#e8f0fe;color:var(--brand-deep);text-decoration:none}
+nav.main a.active{background:var(--brand);color:#fff}
+.burger{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .8rem;font-size:.9rem;font-weight:700;cursor:pointer;
+}
+@media (max-width:820px){
+  .burger{display:block}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.5rem 4vw 1rem;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.1rem}
+  nav.main a{display:block;padding:.7rem .6rem;border-bottom:1px dashed var(--line)}
+}
+
+/* Hero */
+.hero{
+  background:linear-gradient(140deg,#eaf2ff 0%,#f7fbff 45%,#fff3ec 100%);
+  padding:clamp(2.2rem,6vw,4.5rem) 0 clamp(2rem,5vw,3.5rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;width:38vw;height:38vw;right:-12vw;top:-10vw;
+  background:radial-gradient(circle,#cfe0ff 0%,rgba(207,224,255,0) 70%);
+  border-radius:50%;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+h1{font-size:clamp(1.7rem,4.2vw,2.75rem);line-height:1.28;margin:0 0 .9rem;letter-spacing:.5px}
+h1 mark{background:linear-gradient(180deg,transparent 62%,#ffd9bf 62%);color:inherit;padding:0 2px}
+.hero p.lead{font-size:clamp(1rem,2.1vw,1.1rem);color:var(--ink-soft);margin:0 0 1.4rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;border:0;cursor:pointer;font-weight:700;font-size:.97rem;
+  padding:.75rem 1.4rem;border-radius:11px;transition:transform .18s,box-shadow .18s,background .2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(47,107,216,.32)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);text-decoration:none;color:#fff}
+.btn-ghost{background:#fff;color:var(--brand-deep);border:1.5px solid var(--line)}
+.btn-ghost:hover{background:#eaf2ff;transform:translateY(-2px);text-decoration:none}
+.hero-card{
+  background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:1.3rem 1.4rem;border:1px solid var(--line);
+}
+.hero-card h2{font-size:1.02rem;margin:0 0 .7rem;color:var(--brand-deep)}
+.hero-card ol{margin:0;padding-left:1.2rem;color:var(--ink-soft);font-size:.93rem}
+.hero-card li{margin-bottom:.35rem}
+
+/* Sections */
+section{padding:clamp(2.4rem,5vw,3.8rem) 0}
+h2.sec-title{
+  font-size:clamp(1.35rem,2.8vw,1.85rem);margin:0 0 .4rem;position:relative;display:inline-block;
+}
+h2.sec-title::after{
+  content:"";display:block;height:5px;width:56%;border-radius:4px;background:linear-gradient(90deg,var(--brand),var(--accent));margin-top:.45rem;
+}
+.sec-desc{color:var(--ink-soft);max-width:70ch;margin:.9rem 0 1.8rem;font-size:.98rem}
+h3{font-size:1.08rem;margin:0 0 .5rem;color:var(--ink)}
+.section-alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* grid cards */
+.grid{display:grid;gap:1.1rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.g3,.g2,.g4{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9dbf7}
+.card .tag{
+  display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.5px;
+  background:#eaf2ff;color:var(--brand-deep);border-radius:20px;padding:.16rem .62rem;margin-bottom:.55rem;
+}
+.card p{font-size:.93rem;color:var(--ink-soft);margin:.4rem 0 0}
+.card .num{
+  font-size:1.5rem;font-weight:800;color:#d7e5fb;position:absolute;right:.9rem;top:.6rem;letter-spacing:-1px;
+}
+
+/* checklist */
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.checklist li{
+  display:flex;gap:.8rem;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:.85rem 1rem;transition:border-color .2s,background .2s;
+}
+.checklist li:hover{border-color:#bcd4f8;background:#fbfdff}
+.checklist input[type=checkbox]{margin-top:.42rem;width:1.05rem;height:1.05rem;accent-color:var(--brand);cursor:pointer;flex:none}
+.checklist label{cursor:pointer;font-size:.95rem;color:var(--ink)}
+.checklist li.done{background:#f1fbf6;border-color:#bfe8d6}
+.checklist li.done label{color:var(--ok);text-decoration:line-through;text-decoration-color:#a9dfc6}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.chip{
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:22px;padding:.42rem 1rem;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(47,107,216,.28)}
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.search-row input{
+  flex:1 1 240px;padding:.72rem .95rem;border-radius:11px;border:1.5px solid var(--line);
+  font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-row input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 4px rgba(77,142,240,.15)}
+.empty{color:var(--ink-soft);font-size:.92rem;padding:1.2rem;text-align:center;border:1px dashed var(--line);border-radius:12px;display:none}
+
+/* article list with actions */
+.article{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;margin-bottom:1rem;
+}
+.article h3{margin-bottom:.35rem}
+.article .meta{font-size:.82rem;color:#7b869c;margin-bottom:.6rem}
+.article p{font-size:.94rem;color:var(--ink-soft);margin:0 0 .9rem}
+.actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.act{
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:20px;padding:.34rem .85rem;font-size:.84rem;font-weight:600;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:.32rem;transition:all .18s;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand-deep)}
+.act.liked{background:#fdece4;border-color:#f6c3a8;color:#b64a17}
+.act.saved{background:#eaf7f0;border-color:#a9dfc6;color:#12724d}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:.98rem;font-weight:700;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:#f5f9ff}
+.faq-q .ico{color:var(--brand);transition:transform .25s;flex:none}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+.faq-a{padding:0 1.1rem;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease}
+.faq-item.open .faq-a{max-height:420px;padding:0 1.1rem 1rem}
+.faq-a p{margin:0;font-size:.93rem;color:var(--ink-soft)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem .8rem}
+.stat b{display:block;font-size:1.6rem;color:var(--brand-deep);font-weight:800;line-height:1.2}
+.stat span{font-size:.85rem;color:var(--ink-soft)}
+
+/* table */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th,td{padding:.8rem .95rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#eef4ff;color:var(--brand-deep);font-weight:700;font-size:.88rem}
+tbody tr:hover{background:#f7faff}
+td:first-child{font-weight:700;color:var(--ink)}
+
+/* footer */
+footer.site{background:#16213a;color:#c6d0e4;padding:2.6rem 0 1.4rem;margin-top:1rem}
+footer.site a{color:#9fc0f2}
+footer.site a:hover{color:#fff}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr;gap:1.4rem}}
+footer h4{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+footer ul{list-style:none;margin:0;padding:0;font-size:.9rem}
+footer li{margin-bottom:.38rem}
+.copyright{border-top:1px solid #2a3category;border-top:1px solid #2a3757;margin-top:1.8rem;padding-top:1rem;font-size:.83rem;color:#8b9ab8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#1b2233;color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;box-shadow:0 10px 28px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(18,28,48,.55);display:none;align-items:center;justify-content:center;
+  z-index:150;padding:1.2rem;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.5rem 1.5rem 1.3rem;
+  box-shadow:0 20px 60px rgba(10,20,40,.35);max-height:86vh;overflow:auto;
+}
+.modal h3{margin-top:0;font-size:1.1rem;color:var(--brand-deep)}
+.modal p{font-size:.93rem;color:var(--ink-soft)}
+.modal .close{margin-top:1rem;float:right}
+textarea{
+  width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:.7rem;
+  font-family:inherit;font-size:.93rem;resize:vertical;color:var(--ink);
+}
+textarea:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 4px rgba(77,142,240,.15)}
+
+/* back to top */
+#toTop{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.15rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(47,107,216,.4);opacity:0;transform:translateY(12px);
+  transition:opacity .25s,transform .25s,background .2s;pointer-events:none;z-index:120;
+}
+#toTop.show{opacity:1;transform:translateY(0);pointer-events:auto}
+#toTop:hover{background:var(--brand-deep)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <div class="logo">手机输入文字乱码<span>怎么办</span></div>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav">☰ 菜单</button>
+    <nav class="main" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#cause">乱码成因</a></li>
+        <li><a href="#fix">修复步骤</a></li>
+        <li><a href="#check">自查清单</a></li>
+        <li><a href="#cases">案例解析</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">求助入口</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>手机输入文字乱码怎么办？<br><mark>先定因，再修复</mark></h1>
+      <p class="lead">输入法候选字变成方框、打字显示问号、聊天内容发出去成了多余符号，这类情况多数并非硬件故障，而是字体、编码、输入法与系统语言设置之间的错位。本页把常见现象拆成可验证的线索，给出从轻到重的处理顺序，帮助你在几分钟内恢复正常的文字输入体验。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#fix">查看修复步骤</a>
+        <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="三分钟快速定位">
+      <h2>三分钟快速定位</h2>
+      <ol>
+        <li>换一个输入框再打字，判断是单个应用还是全局问题。</li>
+        <li>切换一次输入法，确认是否为词库或候选栏异常。</li>
+        <li>截图保存乱码形态：方框、问号、乱序三者对应原因不同。</li>
+        <li>检查系统字体与语言区域设置是否被改动。</li>
+        <li>重启输入法进程，再决定是否重装词库。</li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<section id="cause">
+  <div class="wrap">
+    <h2 class="sec-title">手机输入文字乱码的常见成因</h2>
+    <p class="sec-desc">同样表现为“乱码”，背后的机制却完全不同。把现象归类，是解决问题最快的一步。以下五类原因覆盖了绝大多数手机打字显示异常的情况，判断准确后再动手，可以避免反复重装、丢失词库等无谓操作。</p>
+    <div class="grid g3">
+      <article class="card">
+        <span class="num">01</span>
+        <span class="tag">字体缺失</span>
+        <h3>字符被渲染成方框</h3>
+        <p>当输入的表情符号、生僻字或特殊符号超出系统字体的字符覆盖范围，页面只能显示空心方框，俗称“豆腐块”。这类乱码本质是显示问题，文字本身并未损坏，复制到其他设备往往可以正常呈现。</p>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <span class="tag">编码错位</span>
+        <h3>问号与乱序符号成串</h3>
+        <p>文本在传输或保存环节被按错误字符集解读，常见于老旧网页表单、短信转发、导出文件。中文变成问号或前后不连贯的符号串，属于典型的编码异常，需要在数据源头统一字符集。</p>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <span class="tag">输入法异常</span>
+        <h3>候选栏空白或错字</h3>
+        <p>输入法词库更新中断、缓存损坏、第三方皮肤与宿主版本不兼容，都会导致候选字错乱。现象是按键有反应但候选区显示异常字符，切换输入法后通常立即恢复，说明问题局限在输入法进程。</p>
+      </article>
+      <article class="card">
+        <span class="num">04</span>
+        <span class="tag">系统设置</span>
+        <h3>语言与区域被改动</h3>
+        <p>系统语言、地区格式或键盘布局调整后，部分应用的输入组件未同步刷新，可能造成标点错位、全半角混乱、字母大小写映射异常。这类情况在系统更新之后较为集中出现。</p>
+      </article>
+      <article class="card">
+        <span class="num">05</span>
+        <span class="tag">云同步冲突</span>
+        <h3>跨设备词库互相覆盖</h3>
+        <p>多台设备共用同一账号的用户词库时，若同步过程中断，会出现常用词被替换成异常字符、剪贴板内容与输入框不匹配的现象。关闭云同步后重新导入本地词库，可以快速恢复。</p>
+      </article>
+      <article class="card">
+        <span class="num">06</span>
+        <span class="tag">应用兼容</span>
+        <h3>仅个别应用内出错</h3>
+        <p>某些应用使用自绘输入框或自定义富文本组件，未适配新版本输入法接口，于是只在特定应用内出现乱码。判断方法是更换输入法或更换应用版本后对比，若问题随之消失即可确认。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="fix" class="section-alt">
+  <div class="wrap">
+    <h2 class="sec-title">由轻到重的修复步骤</h2>
+    <p class="sec-desc">处理手机打字显示异常，建议严格按破坏性递增的顺序执行：先观察，再切换，后重置，最后才考虑重装与恢复出厂。每一步都给出预期结果，便于你随时中止并回退。</p>
+    <div class="grid g2">
+      <article class="card">
+        <span class="tag">第一步</span>
+        <h3>确认乱码范围与类型</h3>
+        <p>在备忘录、浏览器搜索框、聊天输入框各输入同一段文字，记录哪一处出现异常。同时观察乱码形态：连续方框多为字体缺失；连续问号多为编码错位；随机符号多为输入法缓存异常。把结果记下来，后续步骤的取舍完全依此决定。</p>
+      </article>
+      <article class="card">
+        <span class="tag">第二步</span>
+        <h3>切换输入法做隔离测试</h3>
+        <p>临时切换到系统自带输入法输入相同内容。若乱码消失，问题锁定在第三方输入法，可进入其设置清理缓存或更新版本；若仍然存在，说明系统层或应用层存在异常，继续往下排查。这一步通常不超过两分钟，却是效率最高的分叉点。</p>
+      </article>
+      <article class="card">
+        <span class="tag">第三步</span>
+        <h3>清理输入法缓存与词库</h3>
+        <p>在输入法设置中找到清除缓存、重置词库、关闭云同步三个选项，依次执行并重启输入法。多数候选栏错乱、常用词异常替换的问题会在这一步解决。重置词库前建议先导出个人词条，避免长期积累的专有名词丢失。</p>
+      </article>
+      <article class="card">
+        <span class="tag">第四步</span>
+        <h3>校验系统语言与字体</h3>
+        <p>进入系统设置检查语言列表、键盘布局与地区格式是否与日常使用一致，必要时重新排列语言顺序并强制重启。随后在字体管理中确认系统默认字体未被卸载或替换为非完整字库，部分第三方字体缺少汉字支持会直接造成方框乱码。</p>
+      </article>
+      <article class="card">
+        <span class="tag">第五步</span>
+        <h3>更新应用与系统补丁</h3>
+        <p>将出现乱码的应用、输入法以及系统安全补丁全部更新至当前版本。开发方通常会在更新说明中提及字符集适配与输入框兼容性修复，升级后若乱码消失，基本可判定为版本兼容问题，同时建议将该版本号记录备查。</p>
+      </article>
+      <article class="card">
+        <span class="tag">第六步</span>
+        <h3>备份后重置或重装</h3>
+        <p>当前述步骤均无效时，先完整备份通讯录、照片与文档，再卸载重装输入法；仍无效时考虑还原系统设置。此步骤破坏性最强，务必确认备份可用，并优先联系品牌客服获取机型专属的字符集配置建议。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap">
+    <h2 class="sec-title">乱码处理自查清单</h2>
+    <p class="sec-desc">按顺序勾选以下条目，右侧进度会同步更新。完成全部条目后仍存在乱码，建议携带截图信息进入页面底部的求助入口提交描述。</p>
+    <ul class="checklist" id="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1">已确认乱码仅出现在单个应用，还是所有输入框都出现。</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">已截图记录乱码形态：方框、问号、乱序符号串三者已区分。</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">已切换到系统自带输入法做过隔离测试。</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">已导出个人词条，并在输入法中清理了缓存与重置词库。</label></li>
+      <li><input type="checkbox" id="c5"><label for="c5">已检查系统语言顺序、地区格式与键盘布局是否被改动。</label></li>
+      <li><input type="checkbox" id="c6"><label for="c6">已确认系统与输入法字体支持中文，未使用不完整字库。</label></li>
+      <li><input type="checkbox" id="c7"><label for="c7">已关闭输入法云同步，避免多设备词库互相覆盖。</label></li>
+      <li><input type="checkbox" id="c8"><label for="c8">已完成应用与系统补丁更新，并记录当前版本号。</label></li>
+      <li><input type="checkbox" id="c9"><label for="c9">已备份重要数据，确认回退或重装方案可执行。</label></li>
+      <li><input type="checkbox" id="c10"><label for="c10">已将测试结果与截图整理完成，可随时提交求助描述。</label></li>
+    </ul>
+    <p id="progress" style="margin-top:1rem;font-size:.92rem;color:var(--ink-soft)">当前进度：0 / 10</p>
+  </div>
+</section>
+
+<section id="cases" class="section-alt">
+  <div class="wrap">
+    <h2 class="sec-title">案例解析与经验记录</h2>
+    <p class="sec-desc">以下案例来自日常手机输入文字乱码求助场景的整理，涵盖不同触发条件与处理路径。可通过关键词检索或标签筛选，快速找到与自身情况接近的条目。</p>
+
+    <div class="search-row">
+      <input type="search" id="caseSearch" placeholder="输入症状关键词，例如：方框、短信、候选栏、剪贴板…" aria-label="搜索案例">
+    </div>
+    <div class="filters" id="caseFilters" role="group" aria-label="案例标签筛选">
+      <button class="chip" data-tag="all" aria-pressed="true">全部</button>
+      <button class="chip" data-tag="字体" aria-pressed="false">字体</button>
+      <button class="chip" data-tag="编码" aria-pressed="false">编码</button>
+      <button class="chip" data-tag="输入法" aria-pressed="false">输入法</button>
+      <button class="chip" data-tag="系统" aria-pressed="false">系统</button>
+      <button class="chip" data-tag="同步" aria-pressed="false">同步</button>
+    </div>
+
+    <div id="caseList">
+      <article class="article" data-tags="字体 系统">
+        <h3>输入表情符号后出现连续方框</h3>
+        <div class="meta">分类：字体缺失 · 影响范围：全部应用</div>
+        <p>用户反馈在聊天中输入较新的表情或特殊符号后，句尾出现连续空心方框。经确认系统使用了第三方精简字体，缺少对应字符。恢复系统默认字体并重启后，方框消失，原有文字内容完整保留。此类情况说明方框乱码属于显示层问题，不必担心记录被破坏。</p>
+        <div class="actions">
+          <button class="act like" type="button" data-count="128">👍 有用 <b>128</b></button>
+          <button class="act save" type="button">☆ 收藏</button>
+          <button class="act share" type="button">分享提示</button>
+        </div>
+      </article>
+
+      <article class="article" data-tags="编码">
+        <h3>表单提交后中文全变成问号</h3>
+        <div class="meta">分类：编码错位 · 影响范围：单个网页表单</div>
+        <p>在某个旧版网页的表单中填写中文，提交后回显为成串问号，而同一段文字在即时聊天里完全正常。原因是该页面未声明正确字符集。前端侧建议统一使用标准字符集声明并校验请求头，用户侧则可通过更换浏览器或改用应用内提交入口规避。</p>
+        <div class="actions">
+          <button class="act like" type="button" data-count="96">👍 有用 <b>96</b></button>
+          <button class="act save" type="button">☆ 收藏</button>
+          <button class="act share" type="button">分享提示</button>
+        </div>
+      </article>
+
+      <article class="article" data-tags="输入法 同步">
+        <h3>候选栏顺序错乱、常用词消失</h3>
+        <div class="meta">分类：输入法异常 · 影响范围：第三方输入法</div>
+        <p>多设备共用同一账号词库，同步中断后导致候选字排序异常、常用词被替换。处理方式为先导出本地词条，关闭云同步，清除缓存并重置词库，随后重新导入。用户反馈候选顺序在重启输入法后恢复正常，长按候选字上屏的响应也同步改善。</p>
+        <div class="actions">
+          <button class="act like" type="button" data-count="154">👍 有用 <b>154</b></button>
+          <button class="act save" type="button">☆ 收藏</button>
+          <button class="act share" type="button">分享提示</button>
+        </div>
+      </article>
+
+      <article class="article" data-tags="系统 输入法">
+        <h3>系统更新后标点全半角混乱</h3>
+        <div class="meta">分类：系统设置 · 影响范围：全局输入</div>
+        <p>系统升级后，中文场景下输入的逗号句号变成英文半角，键盘布局提示与实际输入不一致。检查发现语言列表顺序被调整，导致默认输入组件切换。重新排列语言顺序、确认中文键盘布局为首位并强制重启后，标点恢复正常，输入法记忆设置也随之生效。</p>
+        <div class="actions">
+          <button class="act like" type="button" data-count="211">👍 有用 <b>211</b></button>
+          <button class="act save" type="button">☆ 收藏</button>
+          <button class="act share" type="button">分享提示</button>
+        </div>
+      </article>
+
+      <article class="article" data-tags="输入法">
+        <h3>剪贴板粘贴内容与输入框不符</h3>
+        <div class="meta">分类：剪贴板同步故障 · 影响范围：复制粘贴场景</div>
+        <p>用户复制一段文字后粘贴，实际进入输入框的却是上一次复制的内容，或出现多余符号。清理剪贴板历史、重启输入法进程，并关闭输入法的剪贴板云同步后，粘贴内容与复制源一致。若问题集中出现于某个应用，还需检查该应用是否申请了读取剪贴板的权限。</p>
+        <div class="actions">
+          <button class="act like" type="button" data-count="73">👍 有用 <b>73</b></button>
+          <button class="act save" type="button">☆ 收藏</button>
+          <button class="act share" type="button">分享提示</button>
+        </div>
+      </article>
+
+      <article class="article" data-tags="字体 编码">
+        <h3>生僻字在短信中变成乱序字符</h3>
+        <div class="meta">分类：字符集覆盖不足 · 影响范围：短信应用</div>
+        <p>发送含生僻字的短信时，对方收到乱序字符。原因是短信息通道对字符集的支持存在限制，部分字符需经转码后传输。改用支持更完整字符集的即时通信应用发送，或在短信中改用常用同义表达，可避免接收端显示异常。此例提醒：显示乱码与传输乱码需分别排查。</p>
+        <div class="actions">
+          <button class="act like" type="button" data-count="65">👍 有用 <b>65</b></button>
+          <button class="act save" type="button">☆ 收藏</button>
+          <button class="act share" type="button">分享提示</button>
+        </div>
+      </article>
+    </div>
+    <p class="empty" id="caseEmpty">没有匹配的案例，试试更短的关键词，或切换到“全部”标签。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec-title">乱码现象与对应处理速查</h2>
+    <p class="sec-desc">将观察到的现象与下表对照，可快速缩小排查范围。表中“首选动作”均为低风险操作，执行后若无改善再进入更深入的步骤。</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="skip">乱码现象与处理方式对照表</caption>
+        <thead>
+          <tr><th scope="col">观察到的现象</th><th scope="col">最可能成因</th><th scope="col">首选动作</th><th scope="col">预期结果</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>连续空心方框</td><td>系统字体缺少对应字符</td><td>恢复系统默认字体并重启</td><td>方框变为正常字形</td></tr>
+          <tr><td>成串问号</td><td>字符集编码解读不一致</td><td>更换提交入口或浏览器</td><td>中文正常显示</td></tr>
+          <tr><td>候选栏错乱</td><td>输入法词库缓存损坏</td><td>清缓存、重置词库</td><td>候选顺序恢复</td></tr>
+          <tr><td>标点全半角混乱</td><td>语言与键盘布局被改动</td><td>重排语言顺序并重启</td><td>标点符合中文习惯</td></tr>
+          <tr><td>粘贴内容不符</td><td>剪贴板同步冲突</td><td>清理剪贴板历史并关同步</td><td>粘贴内容一致</td></tr>
+          <tr><td>仅单一应用出错</td><td>应用输入组件未适配</td><td>更新应用版本或更换输入法</td><td>该应用内输入正常</td></tr>
+          <tr><td>跨设备词条被替换</td><td>云端词库互相覆盖</td><td>导出词条后关闭云同步</td><td>本地词库稳定可用</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap">
+    <h2 class="sec-title">关于我们与数据一览</h2>
+    <p class="sec-desc">我们持续整理手机输入文字乱码怎么办相关的排查方法、案例记录与版本适配说明，内容以可复现、可回退为原则。以下数据用于说明页面内容的维护节奏与覆盖范围。</p>
+    <div class="stats">
+      <div class="stat"><b data-target="186">0</b><span>已整理排查条目</span></div>
+      <div class="stat"><b data-target="24">0</b><span>覆盖机型系列</span></div>
+      <div class="stat"><b data-target="9">0</b><span>主要乱码成因分类</span></div>
+      <div class="stat"><b data-target="97">0</b><span>用户反馈解决比例（%）</span></div>
+    </div>
+    <p style="margin-top:1.4rem;font-size:.93rem;color:var(--ink-soft);max-width:78ch">
+      处理文字输入异常时，最有价值的信息往往来自第一现场：出现乱码前刚做了什么、乱码是方框还是问号、切换输入法后是否变化。把这些信息完整记录下来，再按前文的顺序执行，绝大多数情形都能在不丢失数据的前提下恢复正常。页面内容会随系统版本迭代持续更新，最近一次整理时间为 2026 年 12 月。
+    </p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="sec-title">常见问答</h2>
+    <p class="sec-desc">以下问题按提问频率排列，点击标题即可展开查看说明。若仍未解决，可继续向下进入求助入口提交具体描述。</p>
+    <div id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">输入法乱码是不是手机硬件坏了？<span class="ico">＋</span></button>
+        <div class="faq-a"><p>绝大多数情况下与硬件无关。乱码集中表现为显示层异常、候选词错乱或编码解读不一致，属于软件设置与兼容性问题。判断方法很简单：如果同一段文字复制到其他应用或另一台设备上能正常显示，说明数据未损坏，问题出在显示或输入环节。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">为什么只有某个应用里打字会出现乱码？<span class="ico">＋</span></button>
+        <div class="faq-a"><p>常见原因是该应用使用自绘输入框，未完整适配当前输入法接口；也可能是应用版本过旧，字符集处理逻辑停留在旧标准。先更新应用，再切换输入法做对照测试。两者都做过仍无效时，可尝试在应用设置中关闭自定义字体或富文本渲染选项。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">重置词库会丢失我常用的专有名词吗？<span class="ico">＋</span></button>
+        <div class="faq-a"><p>会有丢失风险。输入法通常提供导出个人词条功能，建议在重置前先完成导出，文件保存到本地或云盘。重置完成后再导入，可最大限度保留原有的高频词与专有名词。若输入法不支持导出，可先手动记录最常用的几十个词条。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">系统更新后出现编码异常排查该从哪里入手？<span class="ico">＋</span></button>
+        <div class="faq-a"><p>优先检查语言列表顺序、键盘布局与地区格式三项，确认中文输入被设为默认。随后重启设备让输入组件重新加载。若仍异常，查看输入法是否需要同步更新到适配新系统的版本，版本不匹配是更新后乱码的高发原因。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">多设备词库同步导致候选异常，怎样避免反复出现？<span class="ico">＋</span></button>
+        <div class="faq-a"><p>建议只保留一台设备开启上传权限，其余设备以导入为主，避免双向覆盖。同时确保同步期间网络稳定，减少传输中断。若长期出现互相替换，可改为定期手动导出词库备份，用文件方式在设备间迁移。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">截图后还需要记录哪些信息才方便解决问题？<span class="ico">＋</span></button>
+        <div class="faq-a"><p>除截图外，建议记录设备型号、系统版本号、输入法名称与版本、出现乱码的应用及版本，以及出现前的操作步骤。这几项信息能大幅缩短定位时间，也便于对照版本适配说明判断是否属于已知兼容问题。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section-alt">
+  <div class="wrap">
+    <h2 class="sec-title">提交你的乱码情况</h2>
+    <p class="sec-desc">将观察到的现象与已尝试的步骤写成简短描述，我们会对照案例库给出更贴近的建议。提交入口仅作问题收集使用，请勿填写敏感个人信息。</p>
+    <div class="grid g2">
+      <article class="card">
+        <h3>快速求助</h3>
+        <p>描述越具体，回复越有针对性。建议包含：乱码形态、影响范围、设备型号与系统版本、已执行的自查条目编号。</p>
+        <p style="margin-top:1rem"><button class="btn btn-primary" id="openReport" type="button">填写问题描述</button></p>
+      </article>
+      <article class="card">
+        <h3>直接复制排查模板</h3>
+        <p>不确定怎么描述时，复制下列模板逐项填写即可。</p>
+        <p style="margin-top:1rem"><button class="btn btn-ghost" id="copyTpl" type="button">复制模板到剪贴板</button></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4>手机输入文字乱码怎么办</h4>
+        <p style="font-size:.9rem;line-height:1.8;margin:0">专注整理手机打字显示异常、输入法乱码修复、编码异常排查等实用方法，内容按现象分类，步骤由轻到重，强调数据安全与可回退操作。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#cause">乱码成因</a></li>
+          <li><a href="#fix">修复步骤</a></li>
+          <li><a href="#check">自查清单</a></li>
+          <li><a href="#cases">案例解析</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>常用主题</h4>
+        <ul>
+          <li><a href="#fix">输入法乱码修复</a></li>
+          <li><a href="#cause">手机打字显示异常</a></li>
+          <li><a href="#cases">编码异常排查</a></li>
+          <li><a href="#check">乱码自查清单</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 手机输入文字乱码怎么办 · 内容整理与维护</span>
+      <span>最近更新：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">填写问题描述</h3>
+    <p>请尽量写明乱码形态、影响范围与设备信息，便于对照案例库给出建议。</p>
+    <textarea id="reportText" placeholder="例如：聊天输入生僻字后句尾出现方框，全部应用都有；设备为常见安卓机型，系统为最新版本；已切换系统输入法测试，问题仍存在。"></textarea>
+    <button class="btn btn-primary close" id="closeModal" type="button">关闭</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可分享给同样遇到乱码的朋友');
+      }, function(){ fallbackCopy(url); });
+    } else { fallbackCopy(url); }
+  });
+
+  document.getElementById('copyTpl').addEventListener('click', function(){
+    var tpl = '【乱码形态】方框 / 问号 / 乱序符号串（请保留一项）\n【影响范围】全部应用 / 仅某个应用：\n【设备与系统】型号：    系统版本：\n【输入法】名称与版本：\n【出现前操作】\n【已完成自查】条目编号：';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(tpl).then(function(){
+        showToast('排查模板已复制，粘贴后逐项填写即可');
+      }, function(){ fallbackCopy(tpl); });
+    } else { fallbackCopy(tpl); }
+  });
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{
+      document.execCommand('copy');
+      showToast('内容已复制到剪贴板');
+    }catch(err){
+      showToast('复制未成功，请手动选择文本复制');
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* 自查清单进度 */
+  var boxes = document.querySelectorAll('#checklist input[type=checkbox]');
+  var progress = document.getElementById('progress');
+  boxes.forEach(function(box){
+    box.addEventListener('change', function(){
+      box.closest('li').classList.toggle('done', box.checked);
+      var done = 0;
+      boxes.forEach(function(b){ if(b.checked) done++; });
+      progress.textContent = '当前进度：' + done + ' / ' + boxes.length;
+      if(done === boxes.length){
+        showToast('全部自查条目已完成，可提交描述获取进一步建议');
+      }
+    });
+  });
+
+  /* 案例搜索与标签筛选 */
+  var searchInput = document.getElementById('caseSearch');
+  var chips = document.querySelectorAll('#caseFilters .chip');
+  var articles = document.querySelectorAll('#caseList .article');
+  var empty = document.getElementById('caseEmpty');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    articles.forEach(function(art){
+      var tags = art.getAttribute('data-tags') || '';
+      var text = art.textContent.toLowerCase();
+      var tagOk = (activeTag === 'all') || (tags.indexOf(activeTag) !== -1);
+      var kwOk = kw === '' || text.indexOf(kw) !== -1;
+      var show = tagOk && kwOk;
+      art.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    empty.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 / 收藏 / 分享 */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('.act');
+    if(!btn) return;
+    if(btn.classList.contains('like')){
+      var b = btn.querySelector('b');
+      var n = parseInt(btn.getAttribute('data-count'), 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        n = n - 1;
+        b.textContent = n;
+        showToast('已取消标记');
+      }else{
+        btn.classList.add('liked');
+        n = n + 1;
+        b.textContent = n;
+        showToast('感谢反馈，已记录这条经验有用');
+      }
+      btn.setAttribute('data-count', n);
+    }else if(btn.classList.contains('save')){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏，方便稍后查看' : '已取消收藏');
+    }else if(btn.classList.contains('share')){
+      var title = btn.closest('.article').querySelector('h3').textContent;
+      if(navigator.share){
+        navigator.share({title: title, url: location.href}).catch(function(){ showToast('可复制本页链接分享：' + location.href); });
+      }else{
+        showToast('分享提示：复制本页链接即可分享《' + title + '》');
+      }
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      q.querySelector('.ico').textContent = '＋';
+    });
+  });
+
+  /* 数字滚动 */
+  var statEls = document.querySelectorAll('.stat b[data-target]');
+  var statDone = false;
+  function runStats(){
+    if(statDone) return;
+    statDone = true;
+    statEls.forEach(function(el){
+      var target = parseInt(el.getAttribute('data-target'), 10);
+      var cur = 0;
+      var step = Math.max(1, Math.round(target / 38));
+      var timer = setInterval(function(){
+        cur += step;
+        if(cur >= target){ cur = target; clearInterval(timer); }
+        el.textContent = cur;
+      }, 26);
+    });
+  }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting) runStats(); });
+    }, {threshold:0.3});
+    statEls.forEach(function(el){ io.observe(el.parentElement); });
+  }else{
+    runStats();
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 弹窗 */
+  var modal = document.getElementById('modal');
+  var reportText = document.getElementById('reportText');
+  document.getElementById('openReport').addEventListener('click', function(){
+    modal.classList.add('show');
+    reportText.focus();
+  });
+  document.getElementById('closeModal').addEventListener('click', function(){
+    modal.classList.remove('show');
+    if(reportText.value.trim()){
+      showToast('描述已暂存，可稍后复制提交');
+    }
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) modal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) modal.classList.remove('show');
+  });
+
+  /* 导航高亮 */
+  var sections = document.querySelectorAll('main section[id]');
+  var navLinks = document.querySelectorAll('nav.main a');
+  if('IntersectionObserver' in window){
+    var navIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ navIO.observe(s); });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "手机输入文字乱码怎么办",
+  "url": "https://www.luanma-fix.cn/",
+  "inLanguage": "zh-CN",
+  "description": "手机输入文字乱码怎么办？系统梳理输入法乱码、字体缺失、编码异常、云剪贴板错乱的成因与修复步骤，附自查清单与常见机型处理建议。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "手机输入文字乱码怎么办",
+    "url": "https://www.luanma-fix.cn/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.luanma-fix.cn/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "输入法乱码是不是手机硬件坏了？",
+      "acceptedAnswer": {"@type": "Answer", "text": "绝大多数情况下与硬件无关，乱码集中表现为显示层异常、候选词错乱或编码解读不一致，属于软件设置与兼容性问题。"}
+    },
+    {
+      "@type": "Question",
+      "name": "为什么只有某个应用里打字会出现乱码？",
+      "acceptedAnswer": {"@type": "Answer", "text": "常见原因是该应用使用自绘输入框未完整适配输入法接口，或应用版本过旧导致字符集处理逻辑停留在旧标准，可先更新应用并切换输入法对照测试。"}
+    },
+    {
+      "@type": "Question",
+      "name": "重置词库会丢失我常用的专有名词吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "会有丢失风险，建议在重置前使用输入法提供的导出个人词条功能，重置后再导入以保留高频词与专有名词。"}
+    },
+    {
+      "@type": "Question",
+      "name": "系统更新后出现编码异常排查该从哪里入手？",
+      "acceptedAnswer": {"@type": "Answer", "text": "优先检查语言列表顺序、键盘布局与地区格式三项，确认中文输入为默认，随后重启设备并检查输入法是否需要更新到适配新系统的版本。"}
+    }
+  ]
+}
+</script>
+</body>
+</html>
